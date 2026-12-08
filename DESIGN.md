@@ -87,7 +87,7 @@ Todas em ambiente interno, luz baixa e reflexo — o mesmo clima de box de detai
 - Rodas: roda durante a lavagem — Anil Chandran (32667420)
 - Espaço: produtos de detailing no box — WAVYVISUALS (20042048)
 
-Quando o Igor enviar as fotos do @clinica.innovant, elas substituem estas mantendo os mesmos enquadramentos.
+Quando o Igor enviar as fotos do @clinicainnovantdetailing, elas substituem estas mantendo os mesmos enquadramentos.
 
 ## Movimento
 Ideia central: **luz de inspeção**. Um traço laranja com um halo claro varre o box e revela a foto do topo, como a lanterna que confere a pintura. É a única animação de impacto; o resto é curto e discreto.
