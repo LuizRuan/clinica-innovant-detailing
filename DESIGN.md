@@ -90,4 +90,27 @@ Todas em ambiente interno, luz baixa e reflexo — o mesmo clima de box de detai
 Quando o Igor enviar as fotos do @clinica.innovant, elas substituem estas mantendo os mesmos enquadramentos.
 
 ## Movimento
-Só transições de hover (150–200ms). Animações ficam com o Animador (GSAP por CDN).
+Ideia central: **luz de inspeção**. Um traço laranja com um halo claro varre o box e revela a foto do topo, como a lanterna que confere a pintura. É a única animação de impacto; o resto é curto e discreto.
+
+Técnica: entrada do topo e microinterações em CSS; revelações ao rolar com GSAP 3.12.5 + ScrollTrigger (jsdelivr). Só `transform` e `opacity` (a linha do tempo usa uma variável CSS que alimenta um `transform`).
+
+| Onde | O que acontece | Tempo |
+|---|---|---|
+| Topo (impacto) | Varredura de luz da esquerda para a direita; a foto assenta de 110% para 100% | 1,1s / 1,6s |
+| Topo (textos) | Local, título, chamada, botões e selo do Google sobem em sequência; as 5 estrelas acendem uma a uma | 360–600ms |
+| Topo (rolagem) | Foto com paralaxe leve (8%) | ligado à rolagem |
+| Números | Entram em sequência; 4,8 e 202 contam até o valor | 550–600ms |
+| Limpeza completa | Foto com zoom de 108% para 100%; textos e itens da lista em cascata; botão só em opacidade | 550–600ms |
+| Serviços | Cabeçalho, linhas do prontuário e fotos entram ao rolar. No mouse: traço laranja corre sob a linha e o número avança | 300–550ms |
+| Para o seu carro | Texto e ficha sobem | 550ms |
+| Como funciona | Etapas em cascata e a linha do tempo se preenche em laranja (horizontal no computador, vertical no celular) | 550–600ms |
+| Galeria | Fotos com zoom suave; frase sobe; seta do link avança no mouse | 260–600ms |
+| Onde estamos / chamada final | Informações e mapa sobem em sequência | 550ms |
+| Menu | Sublinhado cresce no mouse/foco e marca a seção visível | imediato |
+| Botões | Sobem 2px no mouse, encolhem no toque, ícone reage | 220–260ms |
+| Barra fixa (celular) | Entra de baixo após o topo | 500ms |
+
+Segurança:
+- `prefers-reduced-motion: reduce`: sem varredura, entradas, paralaxe, contagem ou zoom. O sublinhado do menu continua, sem transição.
+- Sem JS ou sem CDN: nada é escondido por CSS; o conteúdo aparece inteiro e a ficha do WhatsApp continua funcionando.
+- Só é escondido pelo JS o que está abaixo da tela no carregamento. Foco por teclado e impressão mostram o conteúdo na hora.
