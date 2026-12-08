@@ -367,8 +367,9 @@ address .ico { color: var(--c-signal); margin-top: var(--s-1); }
 
 /* ===== Celular: a barra fixa faz o papel do botão do topo ===== */
 @media (max-width: 599px) {
-  .hero-actions .btn-primary { display: none; }
-  .hero-content { padding-block: var(--s-6) var(--s-9); }
+  .hero-actions { display: none; }
+  .hero-content { padding-block: var(--s-5) var(--s-9); }
+  .lead { margin-bottom: var(--s-4); }
 }
 
 /* ===== Tablet ===== */
@@ -379,7 +380,6 @@ address .ico { color: var(--c-signal); margin-top: var(--s-1); }
   .stat { border-bottom: 0; border-right: 1px solid var(--c-line); padding: var(--s-6) var(--s-5); }
   .stat:first-child { padding-left: 0; }
   .stat:last-child { border-right: 0; }
-  .services-photos .ph:not(.ph-tall) { grid-column: auto; }
   .where-actions { flex-direction: row; flex-wrap: wrap; }
 }
 
