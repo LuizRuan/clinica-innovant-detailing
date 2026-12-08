@@ -16,10 +16,21 @@
   --c-signal-dark: #C4480A;
   --c-wa: #1FA855;
 
-  /* Fontes (provisórias) */
+  /* Fontes: Barlow Condensed (títulos e rótulos, 600/700) + Manrope (texto, 400/500/700) */
   --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --f-body: "Manrope", system-ui, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Escala tipográfica fluida (375px → 1280px). Nada abaixo de 16px. */
+  --t-h1: clamp(3rem, 1.76rem + 5.3vw, 6rem);
+  --t-h2: clamp(2.25rem, 1.53rem + 3.09vw, 4rem);
+  --t-statement: clamp(2rem, 1.69rem + 1.33vw, 2.75rem);
+  --t-stat: clamp(2.5rem, 2.09rem + 1.77vw, 3.5rem);
+  --t-h3: clamp(1.5rem, 1.4rem + 0.44vw, 1.75rem);
+  --t-lead: clamp(1.125rem, 1.07rem + 0.22vw, 1.25rem);
+  --t-body: clamp(1rem, 0.97rem + 0.11vw, 1.0625rem);
+  --t-label: 1.1875rem;
+  --t-small: 1rem;
+  --measure: 60ch;
 
   /* Espaçamento: escala única */
   --s-1: 4px;
@@ -66,10 +77,13 @@ body {
   background: var(--c-ink);
   color: var(--c-text);
   font-family: var(--f-body);
-  font-size: 1rem;
+  font-size: var(--t-body);
+  font-weight: 400;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
+p, li, dd { text-wrap: pretty; }
+.section-sub, .feature-text > p, .checklist li, .chart-row p, .timeline p, .info-list dd, .credits { max-width: var(--measure); }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -79,10 +93,11 @@ h1, h2, h3 {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.01em;
-  line-height: 1.02;
+  line-height: 1.05; /* folga para acentos em caixa alta */
+  text-wrap: balance;
 }
-h2 { font-size: clamp(2.25rem, 6vw + 0.5rem, 4rem); }
-h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.15; }
+h2 { font-size: var(--t-h2); }
+h3 { font-size: var(--t-h3); font-weight: 600; line-height: 1.15; }
 :focus-visible { outline: 2px solid var(--c-signal); outline-offset: 3px; }
 
 .container {
@@ -92,16 +107,20 @@ h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.15; }
   padding-inline: var(--gutter);
 }
 .section { padding-block: var(--section); }
+/* Rótulos da ficha (o nome .mono vem do HTML; usa a família de títulos).
+   19px/700 conta como texto grande para o contraste AA. */
 .mono {
-  font-family: var(--f-mono);
-  font-weight: 500;
-  font-size: 0.8125rem;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: var(--t-label);
+  line-height: 1.3;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 .kicker { color: var(--c-signal); margin-bottom: var(--s-4); }
 .section-head { max-width: 720px; margin-bottom: var(--s-7); }
-.section-sub { color: var(--c-text-2); margin-top: var(--s-4); font-size: 1.0625rem; }
+.section-sub { color: var(--c-text-2); margin-top: var(--s-4); font-size: var(--t-lead); }
 .ico { width: 20px; height: 20px; flex: none; }
 
 .skip {
@@ -145,9 +164,9 @@ h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.15; }
 .brand { display: flex; flex-direction: column; text-decoration: none; line-height: 1; gap: var(--s-1); }
 .brand-name {
   font-family: var(--f-display); font-weight: 700; text-transform: uppercase;
-  font-size: 1.625rem; letter-spacing: 0.06em; color: var(--c-text);
+  font-size: 1.625rem; letter-spacing: 0.06em; line-height: 1; color: var(--c-text);
 }
-.brand-tag { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-signal); }
+.brand-tag { font-family: var(--f-display); font-weight: 600; font-size: var(--t-small); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-signal); }
 .nav { display: none; }
 .nav ul { display: flex; gap: var(--s-6); }
 .nav a {
@@ -173,11 +192,11 @@ h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.15; }
 .hero-content { padding-block: var(--s-8) var(--s-7); }
 .eyebrow { color: var(--c-signal); margin-bottom: var(--s-4); }
 .hero h1 {
-  font-size: clamp(3rem, 10vw + 0.5rem, 6.5rem);
+  font-size: var(--t-h1);
   max-width: 12ch;
   margin-bottom: var(--s-5);
 }
-.lead { font-size: 1.125rem; color: var(--c-text); max-width: 34rem; margin-bottom: var(--s-6); }
+.lead { font-size: var(--t-lead); line-height: 1.55;color: var(--c-text); max-width: 34rem; margin-bottom: var(--s-6); }
 .hero-actions { display: flex; flex-direction: column; gap: var(--s-3); margin-bottom: var(--s-6); }
 .rating {
   display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--s-3);
@@ -197,14 +216,14 @@ h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.15; }
 .stats-grid { display: grid; grid-template-columns: 1fr; }
 .stat { padding-block: var(--s-5); border-bottom: 1px solid var(--c-line); display: flex; flex-direction: column; gap: var(--s-2); }
 .stat:last-child { border-bottom: 0; }
-.stat-num { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; font-size: 2.5rem; line-height: 1; color: var(--c-signal); }
+.stat-num { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; font-size: var(--t-stat); line-height: 1.05; font-variant-numeric: tabular-nums; text-wrap: balance; color: var(--c-signal); }
 .stat-label { color: var(--c-text-2); }
 
 /* Destaque */
 .feature-grid { display: grid; gap: var(--s-6); }
 .feature-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-md); }
 .feature-text h2 { margin-bottom: var(--s-4); }
-.feature-text > p { color: var(--c-text-2); font-size: 1.0625rem; margin-bottom: var(--s-5); }
+.feature-text > p { color: var(--c-text-2); font-size: var(--t-lead);margin-bottom: var(--s-5); }
 .checklist { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); }
 .checklist li { position: relative; padding-left: var(--s-6); }
 .checklist li::before {
@@ -237,7 +256,7 @@ h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.15; }
 .mycar .kicker { color: var(--c-signal-dark); }
 .mycar-grid { display: grid; gap: var(--s-6); }
 .mycar-text h2 { margin-bottom: var(--s-4); }
-.mycar-text p { color: var(--c-paper-2); font-size: 1.0625rem; max-width: 34rem; }
+.mycar-text p:not(.kicker) { color: var(--c-paper-2); font-size: var(--t-lead);max-width: 34rem; }
 .ficha {
   background: #FFFFFF;
   border: 1px solid var(--c-paper-line);
@@ -285,7 +304,8 @@ h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.15; }
   display: grid; gap: var(--s-5); align-content: center;
   background: var(--c-ink-2);
 }
-.g-statement { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; font-size: 2rem; line-height: 1.05; }
+.g-statement { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; font-size: var(--t-statement); line-height: 1.05; text-wrap: balance; }
+.g-link .mono { text-transform: none; letter-spacing: 0.02em; min-width: 0; overflow-wrap: anywhere; }
 .g-link {
   display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px;
   color: var(--c-signal); text-decoration: none; justify-self: start;
@@ -298,7 +318,7 @@ h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.15; }
 .where-info h2 { margin-bottom: var(--s-5); }
 address {
   font-style: normal; display: flex; gap: var(--s-3); align-items: flex-start;
-  font-size: 1.125rem; margin-bottom: var(--s-5);
+  font-size: var(--t-lead); margin-bottom: var(--s-5);
 }
 address .ico { color: var(--c-signal); margin-top: var(--s-1); }
 .info-list { display: grid; border-top: 1px solid var(--c-line); margin-bottom: var(--s-6); }
@@ -318,7 +338,7 @@ address .ico { color: var(--c-signal); margin-top: var(--s-1); }
 .final { padding-block: var(--section); text-align: left; }
 .final-inner { display: grid; gap: var(--s-5); justify-items: start; }
 .final h2 { max-width: 16ch; }
-.final p { color: var(--c-text-2); font-size: 1.125rem; max-width: 34rem; }
+.final p { color: var(--c-text-2); font-size: var(--t-lead);max-width: 34rem; }
 
 /* Rodapé */
 .site-footer { border-top: 1px solid var(--c-line); padding-top: var(--s-7); padding-bottom: calc(var(--tap) + var(--s-5)); }
@@ -328,7 +348,7 @@ address .ico { color: var(--c-signal); margin-top: var(--s-1); }
 .footer-text a:hover { color: var(--c-signal); }
 .credits { color: var(--c-text-2); font-size: 1rem; }
 .demo-bar { border-top: 1px solid var(--c-line); background: var(--c-ink-2); }
-.demo-bar p { padding-block: var(--s-3); color: var(--c-text-2); font-family: var(--f-mono); font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.demo-bar p { padding-block: var(--s-3); color: var(--c-text-2); font-weight: 500; font-size: var(--t-small); line-height: 1.5; }
 
 /* Barra fixa de WhatsApp no celular */
 .mobile-cta {
@@ -364,8 +384,6 @@ address .ico { color: var(--c-signal); margin-top: var(--s-1); }
   .nav { display: block; }
   .hero { min-height: min(88vh, 860px); }
   .hero-content { padding-block: var(--s-9) var(--s-8); }
-  .lead { font-size: 1.25rem; }
-  .stat-num { font-size: 3.5rem; }
   .stat { padding: var(--s-7) var(--s-6); }
 
   .feature-grid { grid-template-columns: 7fr 5fr; gap: var(--s-8); align-items: center; }
@@ -386,7 +404,6 @@ address .ico { color: var(--c-signal); margin-top: var(--s-1); }
   .timeline li::before { left: 0; top: calc(-1 * var(--s-2) / 2 - 1px); }
 
   .gallery-grid { grid-template-columns: 4fr 4fr 5fr; gap: var(--s-5); }
-  .g-statement { font-size: 2.75rem; }
 
   .where-grid { grid-template-columns: 5fr 7fr; gap: var(--s-8); align-items: stretch; }
   .map { padding: var(--s-3); }

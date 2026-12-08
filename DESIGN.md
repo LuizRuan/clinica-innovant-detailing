@@ -1,7 +1,7 @@
 # DESIGN.md — Clínica Innovant Detailing
 
 ## Conceito: "Prontuário do carro"
-A Innovant se chama de **clínica**. O site leva isso a sério: cada carro chega como um paciente, ganha uma ficha (modelo, ano, estado) e sai com tratamento sob medida. A linguagem visual mistura **box de detailing à noite** (grafite profundo, reflexo de verniz, luz de LED) com **ficha técnica de clínica** (numeração, linhas finas, rótulos em fonte mono).
+A Innovant se chama de **clínica**. O site leva isso a sério: cada carro chega como um paciente, ganha uma ficha (modelo, ano, estado) e sai com tratamento sob medida. A linguagem visual mistura **box de detailing à noite** (grafite profundo, reflexo de verniz, luz de LED) com **ficha técnica de clínica** (numeração, linhas finas, rótulos condensados em caixa alta).
 
 - **Público:** donos de carro em Jundiaí e região que tratam o carro como patrimônio. Querem confiança, capricho e alguém que pergunte "qual é o seu carro?".
 - **Personalidade:** precisa, calma, premium sem ostentação. Fala direto, sem exagero.
@@ -26,10 +26,30 @@ Referência de inspiração (sem copiar marca, cor ou texto): sistema BMW M (awe
 
 Sem degradê colorido. Únicos degradês: escurecimento preto sobre fotos para legibilidade.
 
-## Fontes (provisórias — a Tipografia ajusta)
-- **Títulos:** Barlow Condensed 600/700, caixa alta, leve espaçamento. Remete a lettering automotivo.
-- **Texto:** Manrope 400/500/700, 16–18px, entrelinha 1.6.
-- **Rótulos da ficha:** JetBrains Mono 500, 13–14px, caixa alta (somente rótulos curtos; texto corrido nunca abaixo de 16px).
+## Tipografia
+Duas famílias do Google Fonts, licença OFL (uso comercial livre), com os acentos do português.
+
+- **Barlow Condensed 600/700:** títulos, números e rótulos da ficha. Tem desenho de sinalização rodoviária e placa, e a largura estreita permite títulos grandes no celular.
+- **Manrope 400/500/700:** texto, botões, menu e campos. Aberta e legível em fundo escuro, com ar preciso e calmo.
+
+| Token | Tamanho (375 → 1280px) | Uso | Peso / entrelinha |
+|---|---|---|---|
+| `--t-h1` | 48 → 96px | Título do topo | 700 / 1.05 |
+| `--t-h2` | 36 → 64px | Títulos de seção | 700 / 1.05 |
+| `--t-stat` | 40 → 56px | Números | 700 / 1.05 |
+| `--t-statement` | 32 → 44px | Frase da galeria | 700 / 1.05 |
+| `--t-h3` | 24 → 28px | Serviços e etapas | 600 / 1.15 |
+| `--t-lead` | 18 → 20px | Textos de abertura, endereço | 400 / 1.55–1.6 |
+| `--t-body` | 16 → 17px | Texto corrido | 400 / 1.6 |
+| `--t-label` | 19px | Rótulos em caixa alta (`.mono`) | 700 / 1.3 |
+| `--t-small` | 16px | Assinatura da marca, faixa de demonstração | 500–600 |
+
+Regras:
+- Nada abaixo de 16px.
+- Parágrafos com no máximo `--measure` (60ch, cerca de 70 caracteres). No celular a linha fica naturalmente mais curta.
+- `text-wrap: balance` nos títulos e `pretty` em parágrafos e listas.
+- Rótulos têm 19px em negrito para o laranja escuro sobre o fundo claro passar no AA como texto grande (cerca de 4:1). Não reduzir.
+- O nome da classe `.mono` foi mantido no HTML, mas não há mais fonte monoespaçada. Números usam `tabular-nums`.
 
 ## Espaçamento
 Escala única (CSS): `--s-1` 4 · `--s-2` 8 · `--s-3` 12 · `--s-4` 16 · `--s-5` 24 · `--s-6` 32 · `--s-7` 48 · `--s-8` 64 · `--s-9` 96 px.
@@ -47,7 +67,7 @@ Escala única (CSS): `--s-1` 4 · `--s-2` 8 · `--s-3` 12 · `--s-4` 16 · `--s-
 - **Botão primário:** fundo laranja-sinal, texto grafite, 48px de altura mínima, ícone SVG do WhatsApp.
 - **Botão secundário:** borda de 1px clara, texto claro.
 - **Selo Google:** estrelas SVG + "4,8 · 202 avaliações no Google".
-- **Linha de prontuário:** número mono (01, 02…), nome do serviço em condensada, descrição, linha fina separando. Substitui o batido "cartão com ícone".
+- **Linha de prontuário:** número condensado (01, 02…), nome do serviço em condensada, descrição, linha fina separando. Substitui o batido "cartão com ícone".
 - **Ficha "Para o seu carro":** formulário curto (modelo, ano, serviço) que monta a mensagem do WhatsApp.
 - **Etapas:** linha do tempo numerada horizontal no computador, vertical no celular.
 - **Mapa:** Google Maps real em iframe, com endereço ao lado.
